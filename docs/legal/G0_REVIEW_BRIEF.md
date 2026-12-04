@@ -167,10 +167,11 @@ only as a legal question, not a committed feature.
   the updated `main` through a normal merge (synchronization merge commit
   `5e29413fd975e4a0a57902da2c4271f18926fd59`), followed by
   documentation-state correction commits. PR #2 is **synchronized with
-  current `main` @ `be05d990563fb51375e334a7dc9910204097a72d`, 0 commits
+  current `main` @ `be05d990563fb51375e334a7dc9910204097a72d` — 0 commits
   behind**, as verified through the GitHub API on 2026-12-04. The PR #2 branch
-  head was `8324b102ff6f9d3e34d5563144a26d7f119082d0` at that verification;
-  because each documentation-only correction advances the branch head, the
-  live head SHA and its CI run are recorded in the PR #2 description, which
-  is the authoritative source for the current values. PR #2 awaits
-  maintainer review.
+  head at that verification was
+  `8324b102ff6f9d3e34d5563144a26d7f119082d0`; because each
+  documentation-only correction advances the branch head, the live head SHA
+  and its CI run ID are recorded in the PR #2 description, which is the
+  authoritative source for the current values. PR #2 awaits maintainer
+  review.

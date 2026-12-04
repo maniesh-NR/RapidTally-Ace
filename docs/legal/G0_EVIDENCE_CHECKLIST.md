@@ -58,9 +58,11 @@
    has been merged into `main` (merge commit `be05d990563fb51375e334a7dc9910204097a72d`);
    post-merge CI run 47338304011 succeeded.
 2. Review and merge PR #2 (`docs/g0-legal-review-preparation`), the G0
-   legal-review preparation package. Its CI run 47345668855 succeeded on all
-   three operating systems (ubuntu-22.04, windows-2022, macos-latest), so the
-   maintainer review requirement is the only remaining step.
+   legal-review preparation package. CI for the current PR #2 head is green
+   on all three operating systems (ubuntu-22.04, windows-2022, macos-latest);
+   the live head SHA and CI run ID are recorded in the PR #2 description.
+   Maintainer review and merge remain required — a green CI run is not legal
+   clearance and does not unblock G0.
 3. Provide jurisdiction and EULA information above.
 4. Confirm intended future scope (read-only vs. write/repair) for counsel.
 5. After counsel review, record the G0 decision in `docs/ROADMAP.md` and add
