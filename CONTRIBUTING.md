@@ -16,7 +16,7 @@ that touches QuickBooks-related behavior. In short:
 
 ```bash
 git clone https://github.com/maniesh-NR/RapidTally-Ace.git
-cd RapidTallyAce
+cd RapidTally-Ace
 cargo test --workspace          # toolchain auto-pinned to 1.77.2 by rustup
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings

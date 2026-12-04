@@ -10,15 +10,60 @@ permissions:
 
 env:
   BIN: rapidtally-ace
-  VERSION: 0.1.0
   CARGO_TERM_COLOR: always
 
 jobs:
+  # Derives and validates the release version from the triggering git tag.
+  # Every build job needs this job, so an invalid or mismatched tag fails
+  # the whole run before any artifact is produced. There is deliberately no
+  # hardcoded fallback version.
+  validate:
+    name: Validate tag and version
+    runs-on: ubuntu-22.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Derive version from tag and validate against Cargo metadata
+        id: v
+        run: |
+          set -euo pipefail
+          REF="${{ github.ref }}"
+          NAME="${{ github.ref_name }}"
+          if [[ "$REF" != refs/tags/v* ]]; then
+            echo "::error::This workflow must be triggered by a 'vX.Y.Z' git tag (got ref '$REF')."
+            exit 1
+          fi
+          VERSION="${NAME#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag '$NAME' does not encode a plain X.Y.Z version (derived '$VERSION')."
+            exit 1
+          fi
+          CARGO_VERSION="$(sed -n '/^\[workspace\.package\]/,/^\[/p' Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p' | head -n 1 | tr -d '\r')"
+          if [[ -z "$CARGO_VERSION" ]]; then
+            echo "::error::Could not read the workspace version from Cargo.toml."
+            exit 1
+          fi
+          if [[ "$VERSION" != "$CARGO_VERSION" ]]; then
+            echo "::error::Tag version v$VERSION does not match the workspace version $CARGO_VERSION in Cargo.toml."
+            exit 1
+          fi
+          NOTES=".github/release-notes/v${VERSION}.md"
+          if [[ ! -f "$NOTES" ]]; then
+            echo "::error::Missing release notes file $NOTES for tag $NAME."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Validated release version $VERSION (tag $NAME matches Cargo.toml workspace version $CARGO_VERSION)"
+
   windows:
     name: Windows 7+ (x86_64 + i686)
     runs-on: windows-2022
+    needs: [validate]
     env:
       RUSTFLAGS: -C target-feature=+crt-static
+      VERSION: ${{ needs.validate.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -56,6 +101,9 @@ jobs:
   macos:
     name: macOS Catalina+ (x86_64 + universal2)
     runs-on: macos-latest
+    needs: [validate]
+    env:
+      VERSION: ${{ needs.validate.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -99,6 +147,9 @@ jobs:
   linux:
     name: Linux Mint/Debian (static x86_64 + .deb)
     runs-on: ubuntu-22.04
+    needs: [validate]
+    env:
+      VERSION: ${{ needs.validate.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -134,6 +185,9 @@ jobs:
   android:
     name: Android 8.0 Oreo+ (arm64-v8a + armeabi-v7a)
     runs-on: ubuntu-22.04
+    needs: [validate]
+    env:
+      VERSION: ${{ needs.validate.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -185,6 +239,9 @@ jobs:
   flatpak:
     name: Flatpak bundle (any distro)
     runs-on: ubuntu-22.04
+    needs: [validate]
+    env:
+      VERSION: ${{ needs.validate.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -207,9 +264,11 @@ jobs:
 
   publish:
     name: Publish GitHub release
-    needs: [windows, macos, linux, android, flatpak]
+    needs: [validate, windows, macos, linux, android, flatpak]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-22.04
+    env:
+      VERSION: ${{ needs.validate.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -233,7 +292,7 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: RapidTally Ace ${{ github.ref_name }} (Phase 0)
-          body_path: .github/release-notes/v0.1.0.md
+          body_path: .github/release-notes/v${{ needs.validate.outputs.version }}.md
           files: release-assets/*
           fail_on_unmatched_files: true
         env:
