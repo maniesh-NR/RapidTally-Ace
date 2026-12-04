@@ -95,9 +95,14 @@ repository (`docs/CLEANROOM.md` §7).
 - **Build/release engineering:** pinned GitHub Actions workflows
   (`.github/workflows/ci.yml` — fmt/clippy/test/release-build on
   ubuntu-22.04, windows-2022, macOS; `release.yml` — per-platform release
-  artifacts + `SHA256SUMS.txt`, gated on a `v*` tag). On PR #1 the release
-  workflow derives the version from the tag and validates it against
-  `Cargo.toml` before building (post-merge state pending PR #1).
+  artifacts + `SHA256SUMS.txt`, gated on a `v*` tag). Release versions are
+  derived from the triggering tag in a `validate` job; the tag version is
+  validated against the Cargo workspace metadata in `Cargo.toml`, the
+  matching `.github/release-notes/v<version>.md` release-notes file is
+  required to exist, and the validated version is propagated to every build
+  and publishing job before any artifact is produced. No release has been
+  created or published since this change — these changes were integrated
+  into `main` through PR #1.
 - **Distribution:** GitHub Releases (Windows x86_64/i686 zip, macOS
   x86_64/universal2 zip, Android arm64/armv7 zip validation artifacts,
   static Linux tar.gz, `.deb`, Flatpak bundle) with SHA256 checksums.
@@ -156,7 +161,12 @@ only as a legal question, not a committed feature.
   2026-12-04 remediation session, and 9 additional synthetic probe tests.
 - Post-merge CI run **47338304011** succeeded on `main` @ `be05d99` (verified
   via GitHub API).
-- PR #2 `docs/g0-legal-review-preparation` remains **open** and is based on the
-  pre-remediation `main` @ `973ba2c5`; it has been synchronized with the
-  updated `main` (merge commit `5e29413fd975e4a0a57902da2c4271f18926fd59`)
-  and awaits maintainer review.
+- PR #2 `docs/g0-legal-review-preparation` remains **open**. Its original
+  base was the pre-remediation `main` @ `973ba2c5`; it has been
+  synchronized with the updated `main` through a normal merge (synchronization
+  merge commit `5e29413fd975e4a0a57902da2c4271f18926fd59`), followed by a
+  documentation-state correction commit. The updated PR #2 head is
+  `eb4529241bb378df38b4d17278337490a21c6b33`, based on current
+  `main` @ `be05d990563fb51375e334a7dc9910204097a72d`; PR #2 is
+  synchronized with current `main` (verified via GitHub API) and awaits
+  maintainer review.
