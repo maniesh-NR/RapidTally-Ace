@@ -34,3 +34,22 @@ release (v0.1.0, 2026-11-02), with a new project logo provided by the owner.
    record baseline probe reports in `docs/evidence/`.
 3. Extend `rapidtally-format` from heuristics to a verified page parser
    (fidelity harness with a machine-readable report).
+
+## Legal review preparation
+
+The G0 legal-review preparation package lives under [`docs/legal/`](legal/):
+
+- [`G0_REVIEW_BRIEF.md`](legal/G0_REVIEW_BRIEF.md) — project summary,
+  current capabilities, architecture/data flow, intended future functionality,
+  current restrictions.
+- [`G0_LEGAL_QUESTIONS.md`](legal/G0_LEGAL_QUESTIONS.md) — structured
+  questions for qualified counsel plus jurisdictional considerations.
+- [`G0_EVIDENCE_CHECKLIST.md`](legal/G0_EVIDENCE_CHECKLIST.md) — required
+  documents, existing evidence, missing evidence.
+- [`G0_DECISION_FRAMEWORK.md`](legal/G0_DECISION_FRAMEWORK.md) — proposed
+  approval outcomes and conditions for proceeding.
+
+> These documents are preparatory materials, **not legal advice, not legal
+> clearance, and not evidence of approval**. G0 remains blocked until an
+> appropriately qualified legal reviewer provides and the maintainer records a
+> decision.
