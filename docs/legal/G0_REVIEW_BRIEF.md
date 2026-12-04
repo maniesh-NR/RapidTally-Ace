@@ -162,11 +162,15 @@ only as a legal question, not a committed feature.
 - Post-merge CI run **47338304011** succeeded on `main` @ `be05d99` (verified
   via GitHub API).
 - PR #2 `docs/g0-legal-review-preparation` remains **open**. Its original
-  base was the pre-remediation `main` @ `973ba2c5`; it has been
-  synchronized with the updated `main` through a normal merge (synchronization
-  merge commit `5e29413fd975e4a0a57902da2c4271f18926fd59`), followed by a
-  documentation-state correction commit. The updated PR #2 head is
-  `eb4529241bb378df38b4d17278337490a21c6b33`, based on current
-  `main` @ `be05d990563fb51375e334a7dc9910204097a72d`; PR #2 is
-  synchronized with current `main` (verified via GitHub API) and awaits
+  base was the pre-remediation `main` @
+  `973ba2c5ae7da6270c936132a5aeac36342a1188`; it has been synchronized with
+  the updated `main` through a normal merge (synchronization merge commit
+  `5e29413fd975e4a0a57902da2c4271f18926fd59`), followed by
+  documentation-state correction commits. PR #2 is **synchronized with
+  current `main` @ `be05d990563fb51375e334a7dc9910204097a72d`, 0 commits
+  behind**, as verified through the GitHub API on 2026-12-04. The PR #2 branch
+  head was `8324b102ff6f9d3e34d5563144a26d7f119082d0` at that verification;
+  because each documentation-only correction advances the branch head, the
+  live head SHA and its CI run are recorded in the PR #2 description, which
+  is the authoritative source for the current values. PR #2 awaits
   maintainer review.
