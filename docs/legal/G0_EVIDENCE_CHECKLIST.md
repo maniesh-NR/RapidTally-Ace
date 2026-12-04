@@ -25,7 +25,9 @@
 
 ## Existing evidence (in repository)
 
-- `main` @ `973ba2c5`, clean working tree; PR #1 open at `7778b1f` (unmerged).
+- `main` @ `be05d990563fb51375e334a7dc9910204097a72d` (PR #1 merge commit),
+  clean working tree; PR #1 `chore/phase0-remediation` merged into `main`
+  2026-12-04; post-merge CI run 47338304011 succeeded.
 - Clean-room protocol v1.0 (2026-11-02): `docs/CLEANROOM.md`.
 - Evidence log: `docs/evidence/README.md` + entry `2026-12-04-phase0-remediation-session.md`.
 - AI/human attribution: `docs/ATTRIBUTION.md`, `NOTICE.md`, `CONTRIBUTING.md`.
@@ -52,10 +54,12 @@
 
 ## Maintainer actions before review
 
-1. Decide whether to merge PR #1 (tag-derived versioning, CI fix, evidence
-   entry, synthetic tests) into `main`; post-merge verification was blocked
-   because PR #1 is open and unmerged.
-2. Provide jurisdiction and EULA information above.
-3. Confirm intended future scope (read-only vs. write/repair) for counsel.
-4. After counsel review, record the G0 decision in `docs/ROADMAP.md` and add
+1. PR #1 (tag-derived versioning, CI fix, evidence entry, synthetic tests)
+   has been merged into `main` (merge commit `be05d990563fb51375e334a7dc9910204097a72d`);
+   post-merge CI run 47338304011 succeeded.
+2. Review and merge PR #2 (`docs/g0-legal-review-preparation`), the G0
+   legal-review preparation package, once its CI run clears.
+3. Provide jurisdiction and EULA information above.
+4. Confirm intended future scope (read-only vs. write/repair) for counsel.
+5. After counsel review, record the G0 decision in `docs/ROADMAP.md` and add
    a dated G0 memorandum reference to the evidence log.

@@ -10,6 +10,13 @@
 > plus open PR #1 (`chore/phase0-remediation` @ `7778b1f`, unmerged at the
 > time of writing), which contains the Phase-0 remediation verified in CI
 > runs 47317900670 and 47318740929.
+>
+> **Current-state update (2026-12-04):** PR #1 `chore/phase0-remediation` has
+> since been merged into `main` (merge commit
+> `be05d990563fb51375e334a7dc9910204097a72d`). Post-merge CI run
+> 47338304011 succeeded. The Phase 0 remediation is integrated into `main` @
+> `be05d990563fb51375e334a7dc9910204097a72d`. PR #2 remains a separate, open
+> documentation PR pending maintainer review.
 
 ## 1. Project summary
 
@@ -135,3 +142,21 @@ only as a legal question, not a committed feature.
   ubuntu-22.04 / windows-2022 / macos-latest with the pinned 1.77.2
   toolchain. Post-merge verification is therefore **blocked pending the
   maintainer merging PR #1**; nothing in this brief assumes the merge.
+
+## 7. Repository state after PR #1 merge (current, 2026-12-04)
+
+- `main` @ `be05d990563fb51375e334a7dc9910204097a72d` (merge commit of PR #1),
+  clean tree.
+- PR #1 `chore/phase0-remediation` @ `7778b1f0` is **merged** into `main`
+  (merge commit `be05d990563fb51375e334a7dc9910204097a72d`,
+  2026-12-04T12:52:26Z). It contains the Phase-0 remediation:
+  tag-derived release versioning with Cargo validation, README/CONTRIBUTING
+  clone-path fix, AGPL-3.0-or-later wording alignment, macOS CI runner fix
+  (`macos-13` → `macos-latest`), the dated evidence-log entry for the
+  2026-12-04 remediation session, and 9 additional synthetic probe tests.
+- Post-merge CI run **47338304011** succeeded on `main` @ `be05d99` (verified
+  via GitHub API).
+- PR #2 `docs/g0-legal-review-preparation` remains **open** and is based on the
+  pre-remediation `main` @ `973ba2c5`; it has been synchronized with the
+  updated `main` (merge commit `5e29413fd975e4a0a57902da2c4271f18926fd59`)
+  and awaits maintainer review.
