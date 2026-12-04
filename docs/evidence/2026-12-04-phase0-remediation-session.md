@@ -81,3 +81,9 @@ scan, 16 entropy regions, 8-page minimum for size-divisible candidates,
   - `cargo test --workspace`: pass — 8 unit + 17 integration tests, 0 failed
   - `cargo build --release` and `cargo run --release -- --version`
     (`rapidtally-ace 0.1.0`): pass (exit 0)
+- CI on branch `chore/phase0-remediation` (PR #1), pinned Rust 1.77.2:
+  run 47317900670 — **success**; jobs `test (ubuntu-22.04)`,
+  `test (windows-2022)`, `test (macos-latest)` all success
+  (https://github.com/maniesh-NR/RapidTally-Ace/actions/runs/47317900670).
+  The `macos-latest` job ran fmt/clippy/tests/release-build/version-smoke
+  successfully, confirming the runner-label fix from item 3 above.
