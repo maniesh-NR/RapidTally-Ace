@@ -4,7 +4,17 @@
 # Output: dist/rapidtally-ace_${VERSION}_amd64.deb
 set -euo pipefail
 
-VERSION="${VERSION:-0.1.0}"
+# No hardcoded fallback: the release workflow derives VERSION from the
+# triggering git tag (and validates it against Cargo.toml). A manual run
+# must pass the version explicitly, e.g. VERSION=0.1.0 bash build-deb.sh.
+if [[ -z "${VERSION:-}" ]]; then
+  echo "error: VERSION is not set - pass the release version explicitly (the release workflow derives it from the git tag)" >&2
+  exit 1
+fi
+if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  echo "error: VERSION '$VERSION' is not a plain X.Y.Z version" >&2
+  exit 1
+fi
 BIN="target/x86_64-unknown-linux-musl/release/rapidtally-ace"
 PKG="packaging/deb/pkgroot/rapidtally-ace"
 
