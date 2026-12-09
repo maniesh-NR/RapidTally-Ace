@@ -214,7 +214,7 @@ Every phase/stage/execution record must define:
 
 - No stage starts without its required prior approval and entry evidence.
 - No stage completes on narrative alone; artifacts and verification must exist and be readable.
-- Substantive technical stages require independent review appropriate to their risk. A proposed multi-perspective review framework may include Red Team, Auditor and Strategist roles, with documented evidence and findings. A blocking finding suspends progression until appropriately resolved and verified. This framework is a RapidTally-Ace governance proposal and is not represented as verified inheritance from the unavailable KetraCopy charter.
+- Substantive technical stages require independent review appropriate to their risk. A proposed multi-perspective review framework may include research groups, auditors, and strategists, with documented evidence and findings. A blocking finding suspends progression until appropriately resolved and verified. This framework is a RapidTally-Ace governance proposal and is not represented as verified inheritance from the unavailable KetraCopy charter.
 - G0 is decided through its legal process, never by an AI panel.
 - Environmental limits are recorded as NOT TESTED or BLOCKED, not silently converted to PASS.
 - Administrative roadmap edits do not change legal or technical authorization.
