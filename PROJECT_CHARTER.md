@@ -169,6 +169,16 @@ Support claims distinguish **intended**, **implemented in build/release configur
 
 Future platform acceptance requires exact OS/architecture, toolchain, artifact hash, test environment, result, limitations, and independent verification. Platform support may be declared only for the capability actually tested.
 
+### 5.1 Technical direction
+
+**Shared Rust core.** The project is built as a Rust workspace using Rust 1.77.2 as the pinned toolchain. Qt 5.15 is the designated desktop application direction; Kotlin and Jetpack Compose are the Android application direction. Original Material 3-inspired interfaces are used without copied Intuit assets or trade dress. External dependencies are minimized.
+
+**Verified current implementations.** The current implementation includes the Phase-0 structural probe (format marker scanning, candidate page-size analysis, Shannon entropy mapping, hex dump, heuristic classification, minimal C ABI) and release scaffolding.
+
+**Proposed future architecture.** Future architecture decisions require documented justification, compatibility analysis, and appropriate owner approval before implementation.
+
+**No authoritative development line.** Neither development line has been designated authoritative. Technical direction reflects the current local workspace state only; it does not override or supersede the separate GLM sandbox line or its independent technical trajectory.
+
 ---
 
 ## 6. Development lifecycle
@@ -204,10 +214,94 @@ Every phase/stage/execution record must define:
 
 - No stage starts without its required prior approval and entry evidence.
 - No stage completes on narrative alone; artifacts and verification must exist and be readable.
-- Substantive technical stages use independent review appropriate to risk, drawing on the authenticated KetraCopy Red Team/Auditor/Strategist principle. A BLOCK suspends progression and requires remediation plus fresh review.
+- Substantive technical stages require independent review appropriate to their risk. A proposed multi-perspective review framework may include Red Team, Auditor and Strategist roles, with documented evidence and findings. A blocking finding suspends progression until appropriately resolved and verified. This framework is a RapidTally-Ace governance proposal and is not represented as verified inheritance from the unavailable KetraCopy charter.
 - G0 is decided through its legal process, never by an AI panel.
 - Environmental limits are recorded as NOT TESTED or BLOCKED, not silently converted to PASS.
 - Administrative roadmap edits do not change legal or technical authorization.
+
+### 6.4 Proposed project-wide workstreams
+
+**Workstream A — Research and Technical Reconnaissance**
+
+Responsibilities:
+
+- Permitted technical research.
+- Evidence management.
+- Reproducible observations.
+- Hypothesis evaluation.
+- Approved technical specifications.
+- Feasibility assessment.
+
+Deliverables: research reports, evidence records, specifications and feasibility assessments.
+
+**Workstream B — Core Engine and Compatibility**
+
+Responsibilities:
+
+- File identification and format readers.
+- Data extraction within legally approved scope.
+- Parser and reader correctness.
+- Interoperability.
+- Compatibility validation.
+
+Deliverables: core libraries, parsers, tests and compatibility reports.
+
+**Workstream C — Accounting Functionality**
+
+Responsibilities:
+
+- Chart of accounts.
+- Journal entries.
+- General ledger.
+- Trial balance.
+- Financial statements.
+- Transaction management.
+- Accounting correctness, monetary precision and financial invariants.
+
+Deliverables: accounting engine, transaction-management capabilities, reports and verification evidence.
+
+**Workstream D — User Applications and Platform Support**
+
+Responsibilities:
+
+- Command-line interface.
+- Original desktop application.
+- Android application.
+- Shared core functionality.
+- Accessibility.
+- Cross-platform consistency.
+
+Deliverables: applications, packages, platform acceptance reports and user documentation.
+
+**Workstream E — Quality, Security and Project Infrastructure**
+
+Responsibilities:
+
+- Testing.
+- CI/CD.
+- Independent verification.
+- Legal and clean-room compliance.
+- Security.
+- Backup and recovery.
+- Release verification.
+- Technical debt and risk management.
+
+Deliverables: infrastructure, audits, verification reports, release documentation and recovery records.
+
+**Workstream organization remains a proposed organizational framework.** It does not replace existing approved line-specific roadmaps, reorder legal or technical gates, or authorize blocked work. Operational adoption remains subject to applicable owner decisions.
+
+### 6.5 Proposed overarching development stages
+
+| Stage | Objective | Acceptance milestone |
+|---|---|---|
+| 0 | Foundation and infrastructure | Verified development foundation and applicable Phase-0 release |
+| 1 | Legal clearance and research readiness | Recorded G0 clearance and associated conditions |
+| 2 | File-format understanding and compatibility | Independently verified G1 report |
+| 3 | Accounting engine vertical slice | Verified approved accounting capabilities |
+| 4 | Desktop and mobile applications | Applicable platform acceptance tests |
+| 5 | Hardening and public release | Approved release acceptance requirements satisfied |
+
+**The workstream organization and overarching stages are proposed organizational frameworks.** They do not replace existing approved line-specific roadmaps, reorder legal or technical gates, or authorize blocked work. Operational adoption remains subject to applicable owner decisions.
 
 ---
 
@@ -313,15 +407,17 @@ Restore working content into an empty, non-nested location, verify the preservat
 
 ### 10.2 Precedence and conflict resolution
 
-For execution purposes:
+For execution purposes, the precedence order is defined in Appendix A:
 
-1. Applicable law and recorded G0/legal restrictions; no generic decision substitutes for required counsel.
-2. Explicit owner decisions within lawful authority, followed by the ratified charter once approved.
-3. Clean-room, privacy, security, license, and attribution requirements.
-4. ADRs and other binding technical decisions.
-5. Approved roadmap and stage gates, then development-line-specific approved plans.
-6. Current execution instructions and task plans.
-7. Implementation and verification evidence, which can disprove claims but does not itself authorize work.
+1. Applicable law and binding contractual and licensing obligations; no generic decision substitutes for required counsel.
+2. Explicit project-owner decisions within those obligations.
+3. Ratified charter provisions.
+4. Mandatory clean-room, security, and compliance policies (`docs/CLEANROOM.md`, `SECURITY.md`, and related policies).
+5. Approved architecture and technical decision records.
+6. Approved project-wide roadmap and decision gates (`docs/ROADMAP.md` and any project-wide roadmap).
+7. Development-line-specific roadmaps (per-line planning documents).
+8. Authorized execution plans and task instructions (per-execution directives).
+9. Implementation and verification evidence, which can disprove claims but does not itself authorize work.
 
 A more specific binding restriction controls over a general convenience provision. Unresolved conflicts go to the conflict register and owner/counsel as appropriate. Existing evidence-log entries are never edited; other historical errors receive dated corrections and supersession trails.
 
@@ -378,17 +474,27 @@ Proposed amendments identify affected provisions, rationale, legal/governance im
 | Draft 1.0 — Execution 10 | 2026-12-09 | Development-line, compliance, preservation, verification, and startup-instruction corrections; external commits `c9429f6e2ec7463d271052db681ced39f70303ec` and `a7ab4424e19f40796f93d62a3e9e00a466364fc6`. |
 | Draft 1.0 — restored consolidated draft | 2026-12-09 | Restores eighteen-section substantive coverage from `docs/governance/RAPIDTALLY_ACE_PROJECT_CHARTER_DRAFT_1_0.md`, integrates governance provisions from the earlier nine-section draft, corrects licensing declaration (F-018), governance hierarchy (F-019), and cryptographic identification (F-020). KetraCopy Draft 1.0 inheritance remains BLOCKED because the source was not recovered. |
 
-### 14.3 Ratification prerequisites
+### 14.3 Reference baseline and ratification
 
-Before this can become an approved Charter 1.0:
+The RapidTally-Ace charter is a standalone reconstructed project charter informed by documented project requirements and governance proposals.
 
-1. The owner supplies the actual reference charter/provenance or explicitly selects an alternative baseline.
-2. The section-level inheritance review is completed and resulting decisions recorded.
-3. Outstanding decisions required for ratification are resolved, including development-line/licensing treatment where relevant.
-4. Independent verification finds no unaddressed binding-decision, G0, reference, or preservation failure.
-5. The owner gives explicit written ratification in the decision register.
+The original KetraCopy Project Charter — Draft 1.0 was not recovered. No provision is represented as verified inheritance from that unavailable document.
 
-Until then, the classification is **BLOCKED - AUTHORITATIVE SOURCE UNAVAILABLE**. The draft provides provisional governance recommendations only and does not authorize further implementation.
+The project owner may explicitly adopt the standalone RapidTally-Ace charter as an alternative governance baseline without recovering the original KetraCopy document.
+
+Formal ratification is governed by §17.2.
+
+Until explicit owner approval is recorded, the charter remains Draft 1.0. The unavailable KetraCopy source is a disclosed provenance limitation, not an unconditional ratification blocker.
+
+Confirm that §17.2 requires:
+
+- Explicit approval of the exact complete charter.
+- Recording the actual ratification date.
+- Recording DR-008 as CONFIRMED only following approval.
+- Documented deferral of unresolved non-blocking decisions.
+- Preservation of the reviewed draft's identity and approval evidence.
+
+Do not record ratification.
 
 ---
 
@@ -513,18 +619,26 @@ Evidence cannot be overridden by an instruction or authority declaring an unsupp
 
 ---
 
-## Appendix B: Cryptographic identification
+## Appendix B — Document identity and ratification verification
 
-The committed charter file `PROJECT_CHARTER.md` is identified by:
+Each reviewed charter revision must have an external identity record containing:
 
-- Git commit: `a7ab4424e19f40796f93d62a3e9e00a466364fc6` (branch `docs/project-charter-governance`)
-- Git blob object: `ff5f31aa61fe9a1fa7ce1071c3d05b3a99e71cde` (Git SHA-1 object hash)
-- File SHA-256 digest (raw blob bytes): `ff5f31aa61fe9a1fa7ce1071c3d05b3a99e71cde`
-- File SHA-256 digest (exported working-copy copy): may differ due to CRLF/LF line-ending conversion; both digests are recorded in the preservation manifest
+- Git commit identifier.
+- Git blob object identifier and object hash algorithm.
+- SHA-256 digest of the exact committed charter bytes.
+- Byte and line counts.
+- SHA-256 digest of any exported review copy.
+- Export or line-ending transformation details, where applicable.
 
-When exported copies differ because of line-ending conversion, both digests are recorded and the precise relationship is documented. The Git blob object hash and the file SHA-256 digest may differ after any modification to the document; neither should be assumed stable across edits.
+The external identity record and preservation manifest must be independently readable and verifiable.
 
-The prior identifier `ff5f31aa61fe9a1fa7ce1071c3d05b3a99e71cde` was incorrectly described as a SHA-256 digest; it is the Git blob object identifier (SHA-1 based). The correct SHA-256 digest of the exact committed charter bytes is recorded in the preservation manifest.
+Before ratification, verify the exact reviewed draft against its recorded identity.
+
+After explicit owner approval, modify only authorized ratification metadata and related status references. Verify the complete diff and confirm that substantive approved provisions have not changed.
+
+Record the ratified document's new identity externally, preserving both the approved draft and the ratified version.
+
+Document hashes and Git blob identifiers are expected to change when document bytes change. They must not be embedded self-referentially as the document's own current digest.
 
 ---
 
