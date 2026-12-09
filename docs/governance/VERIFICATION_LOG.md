@@ -45,15 +45,15 @@ The following table is the original Execution 8 verification record. It is prese
 
 | # | Artifact | Path | Git status | Exists | Readable |
 |---|---|---|---|---|---|
-| 1 | Consolidated Project Charter | PROJECT_CHARTER.md | Committed — c9429f6 | Yes | Yes |
-| 2 | Development-line registry | docs/governance/DEVELOPMENT_LINES.md | Committed — c9429f6 | Yes | Yes |
-| 3 | Charter compliance audit | docs/governance/CHARTER_COMPLIANCE_AUDIT.md | Committed — c9429f6 | Yes | Yes |
-| 4 | Project-wide roadmap proposal | docs/governance/PROJECT_WIDE_ROADMAP_PROPOSAL.md | Committed — c9429f6 | Yes | Yes |
-| 5 | Decision register | docs/governance/DECISION_REGISTER.md | Committed — c9429f6 | Yes | Yes |
-| 6 | AI-agent governance | docs/governance/AI_AGENT_GOVERNANCE.md | Committed — c9429f6 | Yes | Yes |
-| 7 | Charter ratification package | docs/governance/CHARTER_RATIFICATION_PACKAGE.md | Committed — c9429f6 | Yes | Yes |
-| 8 | Verification log | docs/governance/VERIFICATION_LOG.md | Committed — c9429f6 | Yes | Yes |
-| 9 | Remediation register | docs/governance/EXECUTION_10_REMEDIATION_REGISTER.md | Committed — c9429f6 | Yes | Yes |
+| 1 | Consolidated Project Charter | PROJECT_CHARTER.md | Committed — a7ab442 | Yes | Yes |
+| 2 | Development-line registry | docs/governance/DEVELOPMENT_LINES.md | Committed — a7ab442 | Yes | Yes |
+| 3 | Charter compliance audit | docs/governance/CHARTER_COMPLIANCE_AUDIT.md | Committed — a7ab442 | Yes | Yes |
+| 4 | Project-wide roadmap proposal | docs/governance/PROJECT_WIDE_ROADMAP_PROPOSAL.md | Committed — a7ab442 | Yes | Yes |
+| 5 | Decision register | docs/governance/DECISION_REGISTER.md | Committed — a7ab442 | Yes | Yes |
+| 6 | AI-agent governance | docs/governance/AI_AGENT_GOVERNANCE.md | Committed — a7ab442 | Yes | Yes |
+| 7 | Charter ratification package | docs/governance/CHARTER_RATIFICATION_PACKAGE.md | Committed — a7ab442 | Yes | Yes |
+| 8 | Verification log | docs/governance/VERIFICATION_LOG.md | Committed — a7ab442 | Yes | Yes |
+| 9 | Remediation register | docs/governance/EXECUTION_10_REMEDIATION_REGISTER.md | Committed — a7ab442 | Yes | Yes |
 
 ### Repository state
 

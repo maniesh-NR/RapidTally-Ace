@@ -17,9 +17,10 @@ Concise owner-review package for Project Charter — Draft 1.0 ratification. Con
 - Unified governance across all development lines
 - Preservation of independent histories (no merge/rewrite/consolidation authorized)
 - Future consolidation requires 8-step review + owner approval
-- Governance hierarchy (owner > charter > legal > clean-room > architecture > roadmap > line roadmap > execution > evidence)
+- Governance hierarchy (applicable law > owner decisions > ratified charter > clean-room/security/license > ADRs > roadmap > line roadmap > execution plans > evidence)
 - Version history and amendment procedures
 - Both development histories explicitly recognized (line A: GitHub; line B: GLM sandbox, LAST KNOWN / CURRENT STATE NOT VERIFIED)
+- Eighteen-section scope: project identity, vision, and success; scope and non-goals; engineering principles; legal and clean-room governance; platform and compatibility strategy; development lifecycle; decision-making and governance; quality assurance and evidence; sandbox resilience and preservation; documentation and evidence governance; release governance; long-term maintenance; development lines and future consolidation; amendment and ratification; project risks; decision-making authority; charter approval and amendment; outstanding maintainer decisions; plus appendices on governance hierarchy and cryptographic identification
 
 ---
 
@@ -123,7 +124,7 @@ None identified at Draft 1.0. All charter provisions are consistent with existin
 | Line B not accessible | GLM sandbox environment not accessible from this workspace | Line B current state NOT VERIFIED; does not block ratification |
 | License unchanged | AGPL-3.0-or-later for line A; Apache-2.0 historical for line B; divergence unresolved | Does not block ratification; DR-005 pending |
 | PR #2 open | Documentation-only; not merged | Does not block ratification |
-| Governance files committed locally | All governance files exist in Git commit c9429f6; not yet pushed to remote | Does not block ratification; push requires separate authorization |
+| Governance files committed locally | All governance files exist in Git commit a7ab442; not yet pushed to remote | Does not block ratification; push requires separate authorization |
 
 ---
 
@@ -146,6 +147,6 @@ None identified at Draft 1.0. All charter provisions are consistent with existin
 | Charter ratification | Pending | Owner has not yet ratified Charter 1.0 |
 | Legal clearance | Not granted | G0 remains blocked; no counsel memorandum |
 | Authorization to resume implementation | Not granted | G1/Phase 1 remain blocked until G0 approval |
-| Version-controlled governance | Committed locally | All governance files exist in Git commit c9429f6; not yet pushed to remote |
+| Version-controlled governance | Committed locally | All governance files exist in Git commit a7ab442; not yet pushed to remote |
 
 **Ratifying the charter does NOT approve G0, does NOT authorize G1/Phase 1, and does NOT constitute legal clearance.**

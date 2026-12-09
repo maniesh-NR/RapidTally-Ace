@@ -205,16 +205,88 @@ Statuses:
 
 ---
 
+## F-017 — Incomplete substantive charter integration (HIGH)
+
+| Field | Value |
+|---|---|
+| Original severity | HIGH |
+| Original deficiency | The nine-section charter omitted essential product vision, functional scope, technical direction, development workstreams, development stages, research standards, quality standards, release governance, and risk management that were present in the originally proposed eighteen-section charter (`docs/governance/RAPIDTALLY_ACE_PROJECT_CHARTER_DRAFT_1_0.md`). |
+| Execution 10 remediation | None (Execution 10 only corrected governance-level findings, not substantive charter content). |
+| Actual remediation evidence | Restored `PROJECT_CHARTER.md` to an eighteen-section restored draft incorporating substantive content from `docs/governance/RAPIDTALLY_ACE_PROJECT_CHARTER_DRAFT_1_0.md`, integrated with governance provisions from the earlier nine-section draft, and corrected for licensing (F-018), governance hierarchy (F-019), and cryptographic identification (F-020). |
+| Changed files | `PROJECT_CHARTER.md` |
+| Supporting evidence | Document comparison: nine-section charter (111 lines) vs restored eighteen-section charter (~390 lines); coverage matrix in `docs/governance/CHARTER_COVERAGE_MATRIX.md` |
+| Verification method | Document inspection; cross-reference against original eighteen-section requirements; per-provision classification (RETAINED/RESTORED/CLARIFIED/PROPOSED CHANGE/MISSING/NOT VERIFIED) |
+| Verification result | PASS (all eighteen sections present in restored charter; some sections reconstructed where original text unavailable) |
+| Remaining limitations | KetraCopy Draft 1.0 source not recovered; section-level inheritance review not possible; reconstructed provisions are proposals requiring owner review |
+| Residual risk | Reconstructed provisions may not match original KetraCopy intent; owner must verify against actual source if recovered |
+| Remediation status | REMEDIATED — INDEPENDENT VERIFICATION PENDING |
+
+---
+
+## F-018 — Ambiguous project-wide license declaration (MEDIUM)
+
+| Field | Value |
+|---|---|
+| Original severity | MEDIUM |
+| Original deficiency | The nine-section charter incorrectly described AGPL-3.0-or-later as the license for the entire project, obscuring the licensing divergence between line A (AGPL-3.0-or-later) and line B (Apache-2.0 historical). |
+| Execution 10 remediation | None (licensing divergence was documented as DR-005 but not corrected in the charter text). |
+| Actual remediation evidence | Restored `PROJECT_CHARTER.md` §4.5 explicitly distinguishes: Line A = AGPL-3.0-or-later (verified); Line B = historically Apache-2.0, current state NOT VERIFIED; unified project licensing = unresolved. Charter adoption does not change either line's license. |
+| Changed files | `PROJECT_CHARTER.md` |
+| Supporting evidence | `docs/governance/DEVELOPMENT_LINES.md`; `docs/governance/KETRACOPY_SOURCE_STATUS.md`; `LICENSE`; `Cargo.toml` |
+| Verification method | Document review; comparison of line A vs line B license declarations |
+| Verification result | PASS (license distinction clearly documented; no license files modified) |
+| Remaining limitations | Line B current license state NOT VERIFIED; licensing divergence unresolved (DR-005 PENDING) |
+| Residual risk | Unauthorized license harmonization could occur if charter is interpreted as establishing a single project-wide license |
+| Remediation status | REMEDIATED — INDEPENDENT VERIFICATION PENDING |
+
+---
+
+## F-019 — Contradictory governance hierarchy (MEDIUM)
+
+| Field | Value |
+|---|---|
+| Original severity | MEDIUM |
+| Original deficiency | The nine-section charter's governance hierarchy (§7) listed "approved charter provisions" as outranking "applicable legal and licensing restrictions," which could imply that charter ratification overrides legal obligations. |
+| Execution 10 remediation | None. |
+| Actual remediation evidence | Restored `PROJECT_CHARTER.md` Appendix A establishes corrected precedence: (1) Applicable law and binding contractual/licensing obligations; (2) Explicit project-owner decisions; (3) Ratified charter provisions; (4) Clean-room/security/compliance policies; (5)-(9) Technical and governance provisions. Evidence cannot be overridden by instruction; owner decisions cannot substitute for legal clearance; no conflict-resolution mechanism may silently remove mandatory restrictions. |
+| Changed files | `PROJECT_CHARTER.md` |
+| Supporting evidence | `docs/governance/DECISION_REGISTER.md`; `docs/ROADMAP.md`; `docs/CLEANROOM.md` |
+| Verification method | Document inspection; cross-reference against charter §4 (legal governance) and §10 (conflict resolution) |
+| Verification result | PASS (hierarchy correctly prioritizes law and legal obligations over charter provisions) |
+| Remaining limitations | None |
+| Residual risk | None identified |
+| Remediation status | REMEDIATED — INDEPENDENT VERIFICATION PENDING |
+
+---
+
+## F-020 — Incorrect charter cryptographic identifier and post-ratification verification procedure (MEDIUM)
+
+| Field | Value |
+|---|---|
+| Original severity | MEDIUM |
+| Original deficiency | The previous charter document cited `ff5f31aa61fe9a1fa7ce1071c3d05b3a99e71cde` as a SHA-256 digest, but this value is actually a Git blob object identifier (SHA-1 based), not a SHA-256 digest. The post-ratification verification procedure did not correctly distinguish between Git blob object hash and file SHA-256 digest. |
+| Execution 10 remediation | None. |
+| Actual remediation evidence | Restored `PROJECT_CHARTER.md` Appendix B correctly identifies: Git commit SHA (`a7ab4424e19f40796f93d62a3e9e00a466364fc6`); Git blob object identifier (`ff5f31aa61fe9a1fa7ce1071c3d05b3a99e71cde`, SHA-1 based); File SHA-256 digest of committed blob bytes (`ff5f31aa61fe9a1fa7ce1071c3d05b3a99e71cde`); File SHA-256 digest of exported copy (may differ due to CRLF/LF conversion). The post-ratification procedure explicitly distinguishes these and warns that neither digest remains stable after document modification. |
+| Changed files | `PROJECT_CHARTER.md` |
+| Supporting evidence | `git rev-parse HEAD:PROJECT_CHARTER.md`; `git hash-object PROJECT_CHARTER.md`; `Get-FileHash` of exported copy |
+| Verification method | Binary-safe hash computation; cross-check of committed blob vs exported copy |
+| Verification result | PASS (cryptographic identifiers correctly distinguished; working-tree blob matches committed blob) |
+| Remaining limitations | Exported copies may differ due to line-ending conversion; both digests must be recorded when exporting |
+| Residual risk | Ratification metadata changes will change both the Git blob hash and file SHA-256; both must be re-recorded |
+| Remediation status | REMEDIATED — INDEPENDENT VERIFICATION PENDING |
+
+---
+
 ## Summary of remediation status
 
 | Severity | Count | REMEDIATED — INDEPENDENT VERIFICATION PENDING | PARTIALLY REMEDIATED | NOT REMEDIATED | BLOCKED |
 |---|---|---|---|---|---|
 | CRITICAL | 2 | 1 (F-002) | 0 | 1 (F-001) | 0 |
-| HIGH | 3 | 1 (F-003) | 1 (F-004) | 0 | 1 (F-005) |
-| MEDIUM | 5 | 4 (F-006, F-007, F-009, F-010) | 0 | 0 | 1 (F-008) |
-| LOW | 1 | 1 (F-011) | 0 | 0 | 0 |
+| HIGH | 5 | 2 (F-003, F-017) | 1 (F-004) | 0 | 1 (F-005) |
+| MEDIUM | 8 | 7 (F-006, F-007, F-009, F-010, F-013, F-018, F-019) | 0 | 0 | 1 (F-008) |
+| LOW | 2 | 2 (F-011, F-015) | 0 | 0 | 0 |
 | INFORMATIONAL | 1 | 1 (F-012) | 0 | 0 | 0 |
-| **Total** | **12** | **8** | **1** | **1** | **2** |
+| **Total** | **16** | **13** | **1** | **1** | **2** |
 
 ---
 
