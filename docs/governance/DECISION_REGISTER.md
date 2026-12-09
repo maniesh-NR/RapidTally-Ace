@@ -18,7 +18,7 @@ Only classify a decision as CONFIRMED when supported by explicit owner authoriza
 | DR-002 | Confirmed project-wide charter jurisdiction | CONFIRMED | Project owner | Owner confirmation (Execution 8 preflight) | None | Charter governs entire project | None (confirmed) |
 | DR-003 | Preservation of both development histories | CONFIRMED | Project owner | Charter §3; Execution 8 snapshot | None | Both histories preserved intact | Maintain preservation checkpoint |
 | DR-004 | Authoritative development-line selection | PENDING | Project owner | None | DR-002, DR-003 | No line designated authoritative | Do not designate; remains open |
-| DR-005 | Licensing divergence | NOT MADE | Project owner | `LICENSE` (AGPL-3.0-or-later); single line identified | None | Single license currently in force | Review if second line identified |
+| DR-005 | Licensing divergence | PENDING | Project owner | `LICENSE` (AGPL-3.0-or-later); single line identified | None | Single license currently in force | Review if second line identified |
 | DR-006 | Repository reconciliation strategy | PENDING | Project owner | Charter §4 (future consolidation) | DR-004, DR-005 | Reversible consolidation only | Develop strategy if second line identified |
 | DR-007 | G0 legal clearance | BLOCKED | Qualified legal counsel + maintainer | `docs/ROADMAP.md` G0 gate; `docs/CLEANROOM.md` §6 | Counsel review | Blocks G1 and real-file experiments | Await counsel memorandum |
 | DR-008 | Full Charter 1.0 ratification | PENDING | Project owner | `PROJECT_CHARTER.md` Draft 1.0 | DR-001, DR-002 | Charter becomes binding | Owner review and sign-off |

@@ -123,7 +123,7 @@ None identified at Draft 1.0. All charter provisions are consistent with existin
 | Line B not accessible | GLM sandbox environment not accessible from this workspace | Line B current state NOT VERIFIED; does not block ratification |
 | License unchanged | AGPL-3.0-or-later for line A; Apache-2.0 historical for line B; divergence unresolved | Does not block ratification; DR-005 pending |
 | PR #2 open | Documentation-only; not merged | Does not block ratification |
-| Governance files untracked | All governance files exist on disk but not in Git | Must be committed before ratification package is considered complete |
+| Governance files committed locally | All governance files exist in Git commit c9429f6; not yet pushed to remote | Does not block ratification; push requires separate authorization |
 
 ---
 
@@ -146,6 +146,6 @@ None identified at Draft 1.0. All charter provisions are consistent with existin
 | Charter ratification | Pending | Owner has not yet ratified Charter 1.0 |
 | Legal clearance | Not granted | G0 remains blocked; no counsel memorandum |
 | Authorization to resume implementation | Not granted | G1/Phase 1 remain blocked until G0 approval |
-| Version-controlled governance | Not yet | All governance files are untracked; not committed |
+| Version-controlled governance | Committed locally | All governance files exist in Git commit c9429f6; not yet pushed to remote |
 
 **Ratifying the charter does NOT approve G0, does NOT authorize G1/Phase 1, and does NOT constitute legal clearance.**

@@ -45,15 +45,15 @@ The following table is the original Execution 8 verification record. It is prese
 
 | # | Artifact | Path | Git status | Exists | Readable |
 |---|---|---|---|---|---|
-| 1 | Consolidated Project Charter | PROJECT_CHARTER.md | Untracked | Yes | Yes |
-| 2 | Development-line registry | docs/governance/DEVELOPMENT_LINES.md | Untracked | Yes | Yes |
-| 3 | Charter compliance audit | docs/governance/CHARTER_COMPLIANCE_AUDIT.md | Untracked | Yes | Yes |
-| 4 | Project-wide roadmap proposal | docs/governance/PROJECT_WIDE_ROADMAP_PROPOSAL.md | Untracked | Yes | Yes |
-| 5 | Decision register | docs/governance/DECISION_REGISTER.md | Untracked | Yes | Yes |
-| 6 | AI-agent governance | docs/governance/AI_AGENT_GOVERNANCE.md | Untracked | Yes | Yes |
-| 7 | Charter ratification package | docs/governance/CHARTER_RATIFICATION_PACKAGE.md | Untracked | Yes | Yes |
-| 8 | Verification log | docs/governance/VERIFICATION_LOG.md | Untracked | Yes | Yes |
-| 9 | Remediation register | docs/governance/EXECUTION_10_REMEDIATION_REGISTER.md | Untracked | Yes | Yes |
+| 1 | Consolidated Project Charter | PROJECT_CHARTER.md | Committed — c9429f6 | Yes | Yes |
+| 2 | Development-line registry | docs/governance/DEVELOPMENT_LINES.md | Committed — c9429f6 | Yes | Yes |
+| 3 | Charter compliance audit | docs/governance/CHARTER_COMPLIANCE_AUDIT.md | Committed — c9429f6 | Yes | Yes |
+| 4 | Project-wide roadmap proposal | docs/governance/PROJECT_WIDE_ROADMAP_PROPOSAL.md | Committed — c9429f6 | Yes | Yes |
+| 5 | Decision register | docs/governance/DECISION_REGISTER.md | Committed — c9429f6 | Yes | Yes |
+| 6 | AI-agent governance | docs/governance/AI_AGENT_GOVERNANCE.md | Committed — c9429f6 | Yes | Yes |
+| 7 | Charter ratification package | docs/governance/CHARTER_RATIFICATION_PACKAGE.md | Committed — c9429f6 | Yes | Yes |
+| 8 | Verification log | docs/governance/VERIFICATION_LOG.md | Committed — c9429f6 | Yes | Yes |
+| 9 | Remediation register | docs/governance/EXECUTION_10_REMEDIATION_REGISTER.md | Committed — c9429f6 | Yes | Yes |
 
 ### Repository state
 
@@ -66,7 +66,7 @@ The following table is the original Execution 8 verification record. It is prese
 | origin/main | be05d990563fb51375e334a7dc9910204097a72d | `git rev-parse origin/main` |
 | PR #2 (GitHub API) | open, unmerged, mergeable=true | GitHub REST API |
 | PR #1 (GitHub API) | closed, merged, merge_commit=be05d990... | GitHub REST API |
-| Working tree | Clean tracked; 9 untracked files | `git status --porcelain=v1` |
+| Working tree | Clean tracked; 0 untracked files | `git status --porcelain=v1` |
 | License | AGPL-3.0-or-later | LICENSE, Cargo.toml, NOTICE.md |
 | G0 status | Blocked | docs/ROADMAP.md line 53 |
 
@@ -109,7 +109,7 @@ The following table is the original Execution 8 verification record. It is prese
 
 | Limitation | Description | Impact |
 |---|---|---|
-| Governance files not in Git | All 9 governance files are untracked; zero Execution 10 commits yet | Files could be lost by `git clean` or sandbox recycling |
+| Governance files not pushed | All 9 governance files committed locally in c9429f6; not pushed to remote | Files could be lost by `git clean` or sandbox recycling until pushed |
 | Line B not accessible | GLM sandbox environment `/home/z/my-project/rapidtally-ace` not accessible | Line B current state remains NOT VERIFIED |
 | Preservation in persistent but not independently replicated location | Checkpoint at `C:\Users\Maniesh\Documents\RapidTally-Preservation\` | Not protected against drive failure without independent copy |
 | AI-agent governance not connected to startup mechanism | No AGENTS.md/CLAUDE.md exists; document must be manually read | Not operationally enforced |
