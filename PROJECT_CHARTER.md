@@ -171,7 +171,7 @@ Future platform acceptance requires exact OS/architecture, toolchain, artifact h
 
 ### 5.1 Technical direction
 
-**Shared Rust core.** The project is built as a Rust workspace using Rust 1.77.2 as the pinned toolchain. Qt 5.15 is the designated desktop application direction; Kotlin and Jetpack Compose are the Android application direction. Original Material 3-inspired interfaces are used without copied Intuit assets or trade dress. External dependencies are minimized.
+**Shared Rust core.** The project is built as a Rust workspace using Rust 1.77.2 as the pinned toolchain. Qt 5.15 is the designated desktop application direction; Kotlin and Jetpack Compose are the Android application direction. Original Material 3-inspired interfaces are intended future designs rather than implemented interfaces, and are used without copied Intuit assets or trade dress. External dependencies are minimized.
 
 **Verified current implementations.** The current implementation includes the Phase-0 structural probe (format marker scanning, candidate page-size analysis, Shannon entropy mapping, hex dump, heuristic classification, minimal C ABI) and release scaffolding.
 
