@@ -34,7 +34,12 @@ Before beginning any substantial work, complete steps 1–11:
    - Located at `docs/governance/DEVELOPMENT_LINES.md`
    - Identify which development line(s) apply to the current work
 
-7. **Consult DECISION_REGISTER.md**
+7. **Read CURRENT_GOVERNANCE_STATE.md**
+   - Located at `docs/governance/CURRENT_GOVERNANCE_STATE.md`
+   - Confirm current charter version, ratification status, and decision statuses
+   - Obtain current repository identifiers directly from Git; do not rely on embedded HEAD values
+
+8. **Consult DECISION_REGISTER.md**
    - Located at `docs/governance/DECISION_REGISTER.md`
    - Confirm no BLOCKED decision precludes the planned work
    - Confirm no PROPOSED decision is being treated as authorized
@@ -59,6 +64,7 @@ Before beginning any substantial work, complete steps 1–11:
     - Compute SHA-256 hashes of all preserved artifacts
     - Store checkpoints in a persistent location, not a temporary directory
     - Verify artifacts by reading them back
+    - Use `tools/governance/execution_report.py` to generate mechanically verified final evidence rather than manually copying historical identifiers
 
 ## Escalation
 

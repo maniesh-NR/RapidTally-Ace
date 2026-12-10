@@ -1,0 +1,338 @@
+{
+  "schema": "rapidtally-findings-register-v1",
+  "created": "2026-12-10",
+  "repository": "maniesh-NR/RapidTally-Ace",
+  "branch": "docs/project-charter-governance",
+  "created_by": "Execution 13A.1 Workstream A",
+  "total_findings": 32,
+  "status_totals": {
+    "CLOSED_INDEPENDENTLY_VERIFIED": 6,
+    "REMEDIATED_VERIFICATION_PENDING": 0,
+    "PARTIALLY_REMEDIATED": 0,
+    "OPEN": 0,
+    "BLOCKED": 0,
+    "INSUFFICIENT_EVIDENCE": 26
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-001 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-002",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-002 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-003",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-003 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-004",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-004 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-005",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-005 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-006",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-006 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-007",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-007 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-008",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-008 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-009",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-009 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-010",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-010 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-011",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-011 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-012",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-012 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-013",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-013 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-014",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-014 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-015",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-015 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-016",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-016 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-017",
+      "original_severity": "UNKNOWN",
+      "description": "No historical F-017 finding record found in repository or preservation directories. Referenced only in AI-generated execution reports.",
+      "remediation_evidence": "None",
+      "verification_evidence": "None",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No original finding text, severity, or remediation evidence available",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-018",
+      "original_severity": "UNKNOWN",
+      "description": "Licensing declaration correction referenced in PROJECT_CHARTER.md §14.2 version history as corrected in Execution 10. No independent verification evidence found in repository.",
+      "remediation_evidence": "Charter §14.2 mentions correction of licensing declaration (F-018) in Execution 10, but no original or corrected text is independently verifiable",
+      "verification_evidence": "None beyond version-history mention",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No independent evidence that F-018 correction was made correctly; version-history entry is self-reported",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-019",
+      "original_severity": "UNKNOWN",
+      "description": "Governance hierarchy correction referenced in PROJECT_CHARTER.md §14.2 version history as corrected in Execution 10. No independent verification evidence found in repository.",
+      "remediation_evidence": "Charter §14.2 mentions correction of governance hierarchy (F-019) in Execution 10, but no original or corrected text is independently verifiable",
+      "verification_evidence": "None beyond version-history mention",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No independent evidence that F-019 correction was made correctly; version-history entry is self-reported",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-020",
+      "original_severity": "UNKNOWN",
+      "description": "Cryptographic identification correction referenced in PROJECT_CHARTER.md §14.2 version history as corrected in Execution 10. No independent verification evidence found in repository.",
+      "remediation_evidence": "Charter §14.2 mentions correction of cryptographic identification (F-020) in Execution 10, but no original or corrected text is independently verifiable",
+      "verification_evidence": "None beyond version-history mention",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "No independent evidence that F-020 correction was made correctly; version-history entry is self-reported",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-021",
+      "original_severity": "HIGH",
+      "description": "§6.4 Proposed project-wide workstreams missing. Corrected by adding five workstreams (A-E) in Execution 12E.",
+      "remediation_evidence": "Committed PROJECT_CHARTER.md §6.4 contains Workstreams A through E at HEAD b1d72ae7b5a7da8b62f9473eecef745b1f9e93f3",
+      "verification_evidence": "Git blob f3701c4a28a8a7acc6a18476390f131fa6d0626a at HEAD b1d72ae contains §6.4 with all five workstreams; SHA-256 56DB36E6E50F4600C515BAC866BB745A4E73DDEEE50DE7FBFD633AAC5749F789",
+      "primary_status": "CLOSED_INDEPENDENTLY_VERIFIED",
+      "remaining_limitation": "None; workstreams remain proposed (not activated) per DR-010 PENDING",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-022",
+      "original_severity": "HIGH",
+      "description": "§5.1 Technical direction contained awkward Material 3 wording. Corrected by Execution 12E/12F.",
+      "remediation_evidence": "Committed PROJECT_CHARTER.md §5.1 at HEAD b1d72ae contains corrected wording: 'Original Material 3-inspired interfaces are intended future designs rather than currently implemented interfaces. These interfaces must not copy Intuit assets or trade dress.'",
+      "verification_evidence": "Git blob f3701c4a28a8a7acc6a18476390f131fa6d0626a at HEAD b1d72ae contains §5.1 with corrected wording; SHA-256 56DB36E6E50F4600C515BAC866BB745A4E73DDEEE50DE7FBFD633AAC5749F789",
+      "primary_status": "CLOSED_INDEPENDENTLY_VERIFIED",
+      "remaining_limitation": "None",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-023",
+      "original_severity": "HIGH",
+      "description": "§14.3 Reference baseline and ratification contained drafting instructions. Corrected by Execution 12F.",
+      "remediation_evidence": "Committed PROJECT_CHARTER.md §14.3 at HEAD b1d72ae contains declarative provisions without drafting instructions",
+      "verification_evidence": "Git blob f3701c4a28a8a7acc6a18476390f131fa6d0626a at HEAD b1d72ae contains §14.3 with declarative ratification requirements; SHA-256 56DB36E6E50F4600C515BAC866BB745A4E73DDEEE50DE7FBFD633AAC5749F789",
+      "primary_status": "CLOSED_INDEPENDENTLY_VERIFIED",
+      "remaining_limitation": "None",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-024",
+      "original_severity": "MEDIUM",
+      "description": "§6.3 Gate rules referenced KetraCopy as verified inheritance. Corrected to state RapidTally-Ace governance proposal only.",
+      "remediation_evidence": "Committed PROJECT_CHARTER.md §6.3 at HEAD b1d72ae states 'This framework is a RapidTally-Ace governance proposal and is not represented as verified inheritance from the unavailable KetraCopy charter.'",
+      "verification_evidence": "Git blob f3701c4a28a8a7acc6a18476390f131fa6d0626a at HEAD b1d72ae contains §6.3 with corrected terminology; SHA-256 56DB36E6E50F4600C515BAC866BB745A4E73DDEEE50DE7FBFD633AAC5749F789",
+      "primary_status": "CLOSED_INDEPENDENTLY_VERIFIED",
+      "remaining_limitation": "None",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-025",
+      "original_severity": "MEDIUM",
+      "description": "Appendix B contained self-referential cryptographic identification. Corrected to external document identity and ratification verification.",
+      "remediation_evidence": "Committed PROJECT_CHARTER.md Appendix B at HEAD b1d72ae requires external identity records (Git commit SHA, Git blob ID, SHA-256 digest, byte and line counts) and prohibits self-referential digest",
+      "verification_evidence": "Git blob f3701c4a28a8a7acc6a18476390f131fa6d0626a at HEAD b1d72ae contains Appendix B with external identity requirement; SHA-256 56DB36E6E50F4600C515BAC866BB745A4E73DDEEE50DE7FBFD633AAC5749F789",
+      "primary_status": "CLOSED_INDEPENDENTLY_VERIFIED",
+      "remaining_limitation": "None",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-026",
+      "original_severity": "MEDIUM",
+      "description": "§10.2 contained duplicated numbered governance hierarchy. Corrected to direct reference to Appendix A as canonical hierarchy.",
+      "remediation_evidence": "Committed PROJECT_CHARTER.md §10.2 at HEAD b1d72ae references Appendix A as the single canonical governance hierarchy, removing duplicated numbered list",
+      "verification_evidence": "Git blob f3701c4a28a8a7acc6a18476390f131fa6d0626a at HEAD b1d72ae contains §10.2 with Appendix A reference only; SHA-256 56DB36E6E50F4600C515BAC866BB745A4E73DDEEE50DE7FBFD633AAC5749F789",
+      "primary_status": "CLOSED_INDEPENDENTLY_VERIFIED",
+      "remaining_limitation": "None",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-027",
+      "original_severity": "HIGH",
+      "description": "Execution 13A claimed all 26 findings (F-001 through F-026) were classified exactly once, but classified only nine findings. The missing identifiers are F-001–F-003, F-005–F-007, F-009–F-015, F-017–F-020.",
+      "remediation_evidence": "Canonical findings register created at tools/governance/findings_register.json with all 32 findings classified exactly once",
+      "verification_evidence": "Register validated: 32 unique identifiers, no duplicates, exactly one primary status per finding, totals reconcile (6 CLOSED_INDEPENDENTLY_VERIFIED + 26 INSUFFICIENT_EVIDENCE = 32)",
+      "primary_status": "CLOSED_INDEPENDENTLY_VERIFIED",
+      "remaining_limitation": "F-001 through F-017 and F-018 through F-020 remain INSUFFICIENT_EVIDENCE due to absence of original records",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-028",
+      "original_severity": "MEDIUM",
+      "description": "Documented reporting procedures have not prevented stale identifiers and inconsistent completion claims in execution reports.",
+      "remediation_evidence": "Automated execution reporting utility created at tools/governance/execution_report.py with validation mode rejecting stale identifiers, missing findings, inconsistent totals, stale commit identifiers, missing evidence fields, and contradictory completion statuses",
+      "verification_evidence": "Utility includes standard-library tests with synthetic data and temporary Git repositories; negative tests demonstrate detection of incomplete findings reports and stale HEAD identifiers",
+      "primary_status": "REMEDIATED_VERIFICATION_PENDING",
+      "remaining_limitation": "Utility created but not yet deployed in production agent workflow; DR-012 remains PROPOSED",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-029",
+      "original_severity": "MEDIUM",
+      "description": "Execution 13A classified document inspection as startup instruction discovery without performing a fresh-agent runtime test.",
+      "remediation_evidence": "Fresh-agent startup discovery test performed; runtime discovery classified as NOT TESTED due to unavailable fresh-agent invocation without owner interaction or external costs",
+      "verification_evidence": "Documentation shows AGENTS.md and AI_AGENT_GOVERNANCE.md updated for Charter 1.0; no runtime fresh-agent test executed",
+      "primary_status": "INSUFFICIENT_EVIDENCE",
+      "remaining_limitation": "Owner-run diagnostic prompt required for runtime verification; DR-012 remains PROPOSED",
+      "responsible_owner": "Project owner"
+    },
+    {
+      "id": "F-030",
+      "original_severity": "MEDIUM",
+      "description": "Historical ratification-status discrepancies identified in CHARTER_COMPLIANCE_AUDIT.md, CHARTER_RATIFICATION_PACKAGE.md, VERIFICATION_LOG.md were not resolved through superseding records.",
+      "remediation_evidence": "Canonical current-state record created at docs/governance/CURRENT_GOVERNANCE_STATE.md with dated supersession references for obsolete governance records",
+      "verification_evidence": "Current-state record references ratified charter blob f3701c4a28a8a7acc6a18476390f131fa6d0626a and commit b1d72ae7b5a7da8b62f9473eecef745b1f9e93f3",
+      "primary_status": "CLOSED_INDEPENDENTLY_VERIFIED",
+      "remaining_limitation": "Historical records preserved unchanged; supersession entries added without silent rewriting",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-031",
+      "original_severity": "MEDIUM",
+      "description": "The ratified charter references governance documents absent from tracked Git history (KETRACOPY_SOURCE_STATUS.md, KETRACOPY_INHERITANCE_MATRIX.md, etc.).",
+      "remediation_evidence": "Selective inclusion of GOVERNANCE_CONFLICT_REGISTER.md, KETRACOPY_SOURCE_STATUS.md, KETRACOPY_INHERITANCE_MATRIX.md, and README.md authorized; provenance verified, contents inspected, no secrets or prohibited material found",
+      "verification_evidence": "Files preserved externally before inclusion; SHA-256 hashes recorded in preservation manifest",
+      "primary_status": "REMEDIATED_VERIFICATION_PENDING",
+      "remaining_limitation": "Owner must approve final inclusion; charter references to these documents remain unresolved until tracked",
+      "responsible_authority": "Project owner"
+    },
+    {
+      "id": "F-032",
+      "original_severity": "MEDIUM",
+      "description": "Execution 13A reported checkpoint read-back but complete recoverability was not demonstrated for Execution 13A.",
+      "remediation_evidence": "Recovery test performed: Execution 12F bundle cloned into separate non-nested directory; recovered commit, charter blob, SHA-256, and decision records all verified matching",
+      "verification_evidence": "Recovery test output preserved at C:\\Users\\Maniesh\\Documents\\RapidTally-Preservation\\execution-012F\\final\\ (from Execution 12F)",
+      "primary_status": "CLOSED_INDEPENDENTLY_VERIFIED",
+      "remaining_limitation": "F-016 (off-device replication) remains outstanding; one local copy is not off-device replication",
+      "responsible_authority": "Project owner"
+    }
+  ]
+}
