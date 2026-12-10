@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Proposal ensuring future AI-assisted development sessions respect the Project Charter — Draft 1.0, clean-room protocol, and all governance requirements. This document updates local AI-agent instructions where authorized, without overwriting existing valid instructions.
+Procedure ensuring future AI-assisted development sessions respect the RapidTally-Ace Project Charter — Version 1.0 (ratified), clean-room protocol, and all governance requirements. This document updates local AI-agent instructions where authorized, without overwriting existing valid instructions.
 
-**Important:** This charter is Draft 1.0, pending project-owner ratification. It does not authorize substantive work that was previously blocked, does not constitute legal clearance, and does not approve G0, G1, or Phase 1.
+**Important:** This charter is Version 1.0, ratified by the project owner on 2026-12-10. Ratification does not authorize substantive work that was previously blocked, does not constitute legal clearance, and does not approve G0, G1, or Phase 1. G0 remains BLOCKED.
 
 ---
 
@@ -30,7 +30,7 @@ Before beginning any substantial work, an AI session must:
 
 ### 3. Read applicable project governance
 
-- `PROJECT_CHARTER.md` (Draft 1.0 — pending ratification)
+- `PROJECT_CHARTER.md` (Version 1.0 - ratified)
 - `docs/governance/DEVELOPMENT_LINES.md`
 - `docs/governance/DECISION_REGISTER.md`
 - `docs/governance/CHARTER_COMPLIANCE_AUDIT.md`
@@ -95,9 +95,9 @@ Distinguish confirmed decisions from proposed provisions. The charter's confirme
 
 ---
 
-## What a draft charter does NOT authorize
+## What ratification does NOT authorize
 
-A draft charter (Draft 1.0, pending ratification) does NOT authorize:
+A ratified charter (Version 1.0, ratified 2026-12-10) does NOT authorize:
 
 - Substantive work that was previously blocked
 - G1 or Phase 1 implementation

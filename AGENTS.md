@@ -22,8 +22,9 @@ Before beginning any substantial work, complete steps 1–11:
    - Report any discrepancy before proceeding
 
 4. **Read PROJECT_CHARTER.md**
-   - Confirm it is Draft 1.0, pending owner ratification
-   - Do not treat draft provisions as binding approvals
+   - Confirm it is Version 1.0, ratified
+   - Ratified provisions are binding within legal and licensing boundaries
+   - G0 remains BLOCKED; ratification does not authorize G1 or Phase 1
 
 5. **Read AI_AGENT_GOVERNANCE.md**
    - Located at `docs/governance/AI_AGENT_GOVERNANCE.md`
@@ -70,12 +71,12 @@ Escalate unresolved conflicts before substantive work:
 
 ## Restrictions (always in force)
 
-- **G0 remains blocked** — no G1 or Phase 1 implementation
-- **Neither development line is authoritative** — do not designate line A or line B as authoritative
-- **Repository reconciliation is unauthorized** — do not consolidate development histories
-- **Cross-line implementation transfers are unauthorized** — do not transfer code between development lines
-- **Remote publication requires separate authorization** — do not push, merge, publish, or release
-- **The charter remains a draft pending owner ratification** — draft provisions do not authorize blocked work
+- **G0 remains blocked** - no G1 or Phase 1 implementation
+- **Neither development line is authoritative** - do not designate line A or line B as authoritative
+- **Repository reconciliation is unauthorized** - do not consolidate development histories
+- **Cross-line implementation transfers are unauthorized** - do not transfer code between development lines
+- **Remote publication requires separate authorization** - do not push, merge, publish, or release
+- **Charter Version 1.0 is ratified** - ratified provisions bind within legal and licensing boundaries; ratification does not authorize G0, G1, Phase 1, or publication
 
 ## Repository paths
 
