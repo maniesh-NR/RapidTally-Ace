@@ -358,6 +358,9 @@ class TestFindingsRegisterValidation(unittest.TestCase):
 class TestRunValidationMode(unittest.TestCase):
     """Test the validation mode of the reporting utility."""
 
+    def setUp(self):
+        self.tmpdir = tempfile.mkdtemp(prefix="rt_validation_test_")
+
     def test_all_pass(self):
         fv = {
             "validation": {
@@ -376,7 +379,7 @@ class TestRunValidationMode(unittest.TestCase):
         }
         result = run_validation_mode(fv)
         self.assertTrue(result["all_checks_passed"])
-        self.assertEqual(len(result["checks"]), 6)
+        self.assertEqual(len(result["checks"]), 9)
 
     def test_duplicate_ids_fail(self):
         fv = {
@@ -394,8 +397,211 @@ class TestRunValidationMode(unittest.TestCase):
         result = run_validation_mode(fv)
         self.assertFalse(result["all_checks_passed"])
         failed = [c for c in result["checks"] if not c["passed"]]
-        self.assertEqual(len(failed), 1)
-        self.assertEqual(failed[0]["check"], "no_duplicate_ids")
+        # Duplicate IDs trigger both no_duplicate_ids and no_contradictory_completion
+        # (invalid findings state means completion claim is contradictory)
+        self.assertEqual(len(failed), 2)
+        check_names = [c["check"] for c in failed]
+        self.assertIn("no_duplicate_ids", check_names)
+        self.assertIn("no_contradictory_completion", check_names)
+
+    def test_missing_f029_from_32_register(self):
+        """Negative test: a 32-finding register missing F-029 must fail validation."""
+        findings = []
+        for i in range(1, 33):
+            if i == 29:
+                continue  # Skip F-029
+            findings.append({
+                "id": "F-%03d" % i,
+                "original_severity": "HIGH",
+                "description": "Finding F-%03d" % i,
+                "remediation_evidence": "None",
+                "verification_evidence": "None",
+                "primary_status": "INSUFFICIENT_EVIDENCE",
+                "remaining_limitation": "No records",
+            })
+        register = {
+            "schema": "rapidtally-findings-register-v1",
+            "total_findings": 32,
+            "findings": findings,
+        }
+        reg_path = Path(self.tmpdir) / "register_no_f029.json"
+        reg_path.write_text(json.dumps(register), encoding="utf-8")
+
+        result = load_findings_register(reg_path)
+        v = result["validation"]
+        self.assertFalse(v["valid"])
+        self.assertIn("F-029", v["missing_ids"])
+
+    def test_incorrect_status_totals(self):
+        """Negative test: status counts that don't sum to total_findings must fail."""
+        fv = {
+            "validation": {
+                "valid": True,
+                "duplicate_ids": [],
+                "missing_ids": [],
+                "unknown_statuses": [],
+                "findings_without_evidence": [],
+                "status_counts": {
+                    "CLOSED_INDEPENDENTLY_VERIFIED": 5,
+                    "INSUFFICIENT_EVIDENCE": 20,
+                },
+                "total_findings": 32,
+                "all_single_status": True,
+            }
+        }
+        result = run_validation_mode(fv)
+        self.assertFalse(result["all_checks_passed"])
+        failed = [c for c in result["checks"] if not c["passed"]]
+        self.assertTrue(any(c["check"] == "totals_reconcile" for c in failed))
+
+    def test_stale_head_identifier(self):
+        """Negative test: a report with a stale HEAD identifier must fail validation."""
+        fv = {
+            "validation": {
+                "valid": True,
+                "duplicate_ids": [],
+                "missing_ids": [],
+                "unknown_statuses": [],
+                "findings_without_evidence": [],
+                "status_counts": {
+                    "CLOSED_INDEPENDENTLY_VERIFIED": 6,
+                    "INSUFFICIENT_EVIDENCE": 26,
+                },
+                "total_findings": 32,
+                "all_single_status": True,
+            }
+        }
+        repo_state = {"HEAD": "actual_head_123"}
+        charter_identity = {"committed_blob_sha256": "a" * 64}
+        result = run_validation_mode(
+            fv,
+            expected_head="stale_head_456",
+            expected_charter_sha256="a" * 64,
+            repo_state=repo_state,
+            charter_identity=charter_identity,
+        )
+        self.assertFalse(result["all_checks_passed"])
+        failed = [c for c in result["checks"] if not c["passed"]]
+        self.assertTrue(any(c["check"] == "head_not_stale" for c in failed))
+
+    def test_incorrect_charter_sha256(self):
+        """Negative test: an incorrect committed charter SHA-256 must fail validation."""
+        fv = {
+            "validation": {
+                "valid": True,
+                "duplicate_ids": [],
+                "missing_ids": [],
+                "unknown_statuses": [],
+                "findings_without_evidence": [],
+                "status_counts": {
+                    "CLOSED_INDEPENDENTLY_VERIFIED": 6,
+                    "INSUFFICIENT_EVIDENCE": 26,
+                },
+                "total_findings": 32,
+                "all_single_status": True,
+            }
+        }
+        repo_state = {"HEAD": "abc123"}
+        charter_identity = {"committed_blob_sha256": "b" * 64}
+        result = run_validation_mode(
+            fv,
+            expected_head="abc123",
+            expected_charter_sha256="a" * 64,
+            repo_state=repo_state,
+            charter_identity=charter_identity,
+        )
+        self.assertFalse(result["all_checks_passed"])
+        failed = [c for c in result["checks"] if not c["passed"]]
+        self.assertTrue(any(c["check"] == "charter_sha256_correct" for c in failed))
+
+    def test_contradictory_execution_completion(self):
+        """Negative test: contradictory completion state (valid findings but stale HEAD) must fail."""
+        fv = {
+            "validation": {
+                "valid": True,
+                "duplicate_ids": [],
+                "missing_ids": [],
+                "unknown_statuses": [],
+                "findings_without_evidence": [],
+                "status_counts": {
+                    "CLOSED_INDEPENDENTLY_VERIFIED": 6,
+                    "INSUFFICIENT_EVIDENCE": 26,
+                },
+                "total_findings": 32,
+                "all_single_status": True,
+            }
+        }
+        repo_state = {"HEAD": "actual_head_123"}
+        charter_identity = {"committed_blob_sha256": "a" * 64}
+        result = run_validation_mode(
+            fv,
+            expected_head="stale_head_456",
+            expected_charter_sha256=None,
+            repo_state=repo_state,
+            charter_identity=charter_identity,
+        )
+        self.assertFalse(result["all_checks_passed"])
+        failed = [c for c in result["checks"] if not c["passed"]]
+        self.assertTrue(any(c["check"] == "no_contradictory_completion" for c in failed))
+
+    def test_valid_execution_state(self):
+        """Positive test: a consistent execution state passes all validation checks."""
+        fv = {
+            "validation": {
+                "valid": True,
+                "duplicate_ids": [],
+                "missing_ids": [],
+                "unknown_statuses": [],
+                "findings_without_evidence": [],
+                "status_counts": {
+                    "CLOSED_INDEPENDENTLY_VERIFIED": 6,
+                    "INSUFFICIENT_EVIDENCE": 26,
+                },
+                "total_findings": 32,
+                "all_single_status": True,
+            }
+        }
+        repo_state = {"HEAD": "abc123"}
+        charter_identity = {"committed_blob_sha256": "a" * 64}
+        result = run_validation_mode(
+            fv,
+            expected_head="abc123",
+            expected_charter_sha256="a" * 64,
+            repo_state=repo_state,
+            charter_identity=charter_identity,
+        )
+        self.assertTrue(result["all_checks_passed"])
+        self.assertEqual(len(result["checks"]), 9)
+
+    def test_incomplete_execution_state_rejected(self):
+        """Negative test: an execution state with missing findings is rejected."""
+        fv = {
+            "validation": {
+                "valid": False,
+                "duplicate_ids": [],
+                "missing_ids": ["F-029"],
+                "unknown_statuses": [],
+                "findings_without_evidence": [],
+                "status_counts": {
+                    "INSUFFICIENT_EVIDENCE": 20,
+                },
+                "total_findings": 32,
+                "all_single_status": True,
+            }
+        }
+        repo_state = {"HEAD": "abc123"}
+        charter_identity = {"committed_blob_sha256": "a" * 64}
+        result = run_validation_mode(
+            fv,
+            expected_head="abc123",
+            expected_charter_sha256="a" * 64,
+            repo_state=repo_state,
+            charter_identity=charter_identity,
+        )
+        self.assertFalse(result["all_checks_passed"])
+        failed = [c for c in result["checks"] if not c["passed"]]
+        self.assertTrue(any(c["check"] == "no_missing_ids" for c in failed))
+        self.assertTrue(any(c["check"] == "no_contradictory_completion" for c in failed))
 
 
 class TestReportGeneration(unittest.TestCase):

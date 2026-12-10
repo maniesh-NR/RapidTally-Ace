@@ -11,18 +11,18 @@
 
 | Primary Status | Count | Finding Identifiers |
 |---|---|---|
-| CLOSED_INDEPENDENTLY_VERIFIED | 6 | F-021, F-022, F-023, F-024, F-025, F-026, F-027, F-030, F-032 |
+| CLOSED_INDEPENDENTLY_VERIFIED | 9 | F-021, F-022, F-023, F-024, F-025, F-026, F-027, F-030, F-032 |
 | REMEDIATED_VERIFICATION_PENDING | 2 | F-028, F-031 |
 | PARTIALLY_REMEDIATED | 0 | — |
 | OPEN | 0 | — |
 | BLOCKED | 0 | — |
-| INSUFFICIENT_EVIDENCE | 26 | F-001 through F-020 |
+| INSUFFICIENT_EVIDENCE | 21 | F-001 through F-020, F-029 |
 
 Total: 32 (each finding appears exactly once)
 
 ## Per-Finding Classification
 
-### INSUFFICIENT_EVIDENCE (26 findings)
+### INSUFFICIENT_EVIDENCE (21 findings)
 
 | ID | Description | Remaining Limitation |
 |---|---|---|
@@ -46,8 +46,9 @@ Total: 32 (each finding appears exactly once)
 | F-018 | Licensing declaration correction referenced in charter §14.2 (Execution 10) | No independent evidence that correction was made correctly |
 | F-019 | Governance hierarchy correction referenced in charter §14.2 (Execution 10) | No independent evidence that correction was made correctly |
 | F-020 | Cryptographic identification correction referenced in charter §14.2 (Execution 10) | No independent evidence that correction was made correctly |
+| F-029 | Startup instruction discovery was document-only; no fresh-agent runtime test performed | Owner-run diagnostic prompt required for runtime verification; DR-012 remains PROPOSED |
 
-### CLOSED_INDEPENDENTLY_VERIFIED (6 findings)
+### CLOSED_INDEPENDENTLY_VERIFIED (9 findings)
 
 | ID | Description | Verification Evidence |
 |---|---|---|

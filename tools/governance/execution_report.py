@@ -45,6 +45,26 @@ def git(*args, cwd=None):
     return result.stdout.strip()
 
 
+def git_binary(*args, cwd=None):
+    """Run a git command and return raw stdout bytes. Raises on failure.
+
+    Used for commands like `cat-file blob` that output binary content
+    where Windows text-mode newline translation would corrupt the hash.
+    """
+    result = subprocess.run(
+        ["git", *args],
+        cwd=cwd,
+        capture_output=True,
+        text=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"git {' '.join(args)} failed (exit {result.returncode}):\n"
+            f"stderr: {result.stderr.decode('utf-8', errors='replace').strip()}"
+        )
+    return result.stdout
+
+
 def sha256_bytes(data: bytes) -> str:
     """Return lowercase hex SHA-256 digest of raw bytes."""
     return hashlib.sha256(data).hexdigest()
@@ -101,12 +121,10 @@ def collect_charter_identity(repo_root: Path, charter_path: str = "PROJECT_CHART
         blob_id = git("rev-parse", f"HEAD:{charter_path}", cwd=repo_root)
         identity["committed_blob_id"] = blob_id
 
-        raw_blob = git("cat-file", "blob", blob_id, cwd=repo_root)
-        # git() returns str; re-encode to bytes for hashing
-        raw_blob_bytes = raw_blob.encode("utf-8")
+        raw_blob_bytes = git_binary("cat-file", "blob", blob_id, cwd=repo_root)
         identity["committed_blob_sha256"] = sha256_bytes(raw_blob_bytes)
         identity["committed_blob_byte_count"] = len(raw_blob_bytes)
-        identity["committed_blob_line_count"] = len(raw_blob.splitlines())
+        identity["committed_blob_line_count"] = len(raw_blob_bytes.splitlines())
 
         working_path = repo_root / charter_path
         if working_path.exists():
@@ -353,7 +371,7 @@ def generate_markdown_report(repo_state, charter_identity, changed_files, findin
     return "\n".join(lines)
 
 
-def generate_json_evidence(repo_state, charter_identity, changed_files, findings_validation) -> dict:
+def generate_json_evidence(repo_state, charter_identity, changed_files, findings_validation, expected_head=None, expected_charter_sha256=None) -> dict:
     """Generate structured JSON evidence."""
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -361,10 +379,12 @@ def generate_json_evidence(repo_state, charter_identity, changed_files, findings
         "charter_identity": charter_identity,
         "changed_files": changed_files,
         "findings_validation": findings_validation,
+        "expected_head": expected_head,
+        "expected_charter_sha256": expected_charter_sha256,
     }
 
 
-def run_validation_mode(findings_validation) -> dict:
+def run_validation_mode(findings_validation, expected_head=None, expected_charter_sha256=None, repo_state=None, charter_identity=None):
     """Run validation checks and return pass/fail results."""
     checks = []
 
@@ -412,6 +432,35 @@ def run_validation_mode(findings_validation) -> dict:
         "check": "closures_have_evidence",
         "passed": not bool(fv.get("findings_without_evidence")),
         "detail": fv.get("findings_without_evidence", []),
+    })
+
+    # Check 7: HEAD not stale
+    actual_head = repo_state.get("HEAD") if repo_state else None
+    checks.append({
+        "check": "head_not_stale",
+        "passed": expected_head is None or actual_head == expected_head,
+        "detail": "Expected HEAD %s, actual HEAD %s" % (expected_head, actual_head),
+    })
+
+    # Check 8: Charter SHA-256 correct
+    actual_charter_sha256 = charter_identity.get("committed_blob_sha256") if charter_identity else None
+    checks.append({
+        "check": "charter_sha256_correct",
+        "passed": expected_charter_sha256 is None or actual_charter_sha256 == expected_charter_sha256,
+        "detail": "Expected charter SHA-256 %s, actual %s" % (expected_charter_sha256, actual_charter_sha256),
+    })
+
+    # Check 9: No contradictory execution-completion states
+    # A completion claim requires both valid findings validation and correct HEAD
+    completion_valid = (
+        fv.get("valid", False)
+        and (expected_head is None or actual_head == expected_head)
+        and (expected_charter_sha256 is None or actual_charter_sha256 == expected_charter_sha256)
+    )
+    checks.append({
+        "check": "no_contradictory_completion",
+        "passed": completion_valid,
+        "detail": "Execution completion state is consistent with findings validation and repository identity",
     })
 
     all_passed = all(c["passed"] for c in checks)
@@ -466,6 +515,16 @@ def main():
         action="store_true",
         help="Run validation mode and exit non-zero on failure",
     )
+    parser.add_argument(
+        "--expected-head",
+        default=None,
+        help="Expected HEAD commit SHA for staleness detection",
+    )
+    parser.add_argument(
+        "--expected-charter-sha256",
+        default=None,
+        help="Expected committed charter SHA-256 for integrity verification",
+    )
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
@@ -487,7 +546,9 @@ def main():
         repo_state, charter_identity, changed_files, findings_validation
     )
     json_evidence = generate_json_evidence(
-        repo_state, charter_identity, changed_files, findings_validation
+        repo_state, charter_identity, changed_files, findings_validation,
+        expected_head=args.expected_head,
+        expected_charter_sha256=args.expected_charter_sha256,
     )
 
     # Write outputs
@@ -496,7 +557,13 @@ def main():
 
     # Validation mode
     if args.validate:
-        validation_result = run_validation_mode(findings_validation)
+        validation_result = run_validation_mode(
+            findings_validation,
+            expected_head=args.expected_head,
+            expected_charter_sha256=args.expected_charter_sha256,
+            repo_state=repo_state,
+            charter_identity=charter_identity,
+        )
         write_json(evidence_dir / "validation_result.json", validation_result)
 
         if not validation_result["all_checks_passed"]:
