@@ -1,12 +1,12 @@
-# RapidTally-Ace Project Charter — Draft 1.0
+# RapidTally-Ace Project Charter — Version 1.0
 
 ## Document control
 
 | Field | Value |
 |---|---|
 | Document | PROJECT_CHARTER.md |
-| Version | Draft 1.0 — restored consolidated draft |
-| Status | Draft — pending full project-owner ratification |
+| Version | 1.0 |
+| Status | Ratified |
 | Governs | Entire RapidTally-Ace project (all repositories, branches, workspaces, histories, research materials, specifications, and verification evidence) |
 | Supersedes | Nine-section PROJECT_CHARTER.md (Execution 8/10), preserved in Git history and preservation checkpoints |
 | Related documents | `docs/governance/DEVELOPMENT_LINES.md`, `docs/governance/CHARTER_COMPLIANCE_AUDIT.md`, `docs/governance/DECISION_REGISTER.md`, `docs/governance/PROJECT_WIDE_ROADMAP_PROPOSAL.md`, `docs/governance/CHARTER_RATIFICATION_PACKAGE.md`, `docs/governance/AI_AGENT_GOVERNANCE.md`, `docs/governance/VERIFICATION_LOG.md`, `docs/governance/EXECUTION_10_REMEDIATION_REGISTER.md`, `docs/governance/GLM_SANDBOX_ADOPTION.md`, `docs/governance/PRESERVATION_REDUNDANCY.md`, `docs/governance/KETRACOPY_SOURCE_STATUS.md`, `docs/governance/KETRACOPY_INHERITANCE_MATRIX.md` |
@@ -171,7 +171,7 @@ Future platform acceptance requires exact OS/architecture, toolchain, artifact h
 
 ### 5.1 Technical direction
 
-**Shared Rust core.** The project is built as a Rust workspace using Rust 1.77.2 as the pinned toolchain. Qt 5.15 is the designated desktop application direction; Kotlin and Jetpack Compose are the Android application direction. Original Material 3-inspired interfaces are intended future designs rather than implemented interfaces, and are used without copied Intuit assets or trade dress. External dependencies are minimized.
+**Shared Rust core.** The project is built as a Rust workspace using Rust 1.77.2 as the pinned toolchain. Qt 5.15 is the designated desktop application direction; Kotlin and Jetpack Compose are the Android application direction. Original Material 3-inspired interfaces are intended future designs rather than currently implemented interfaces. These interfaces must not copy Intuit assets or trade dress. External dependencies are minimized.
 
 **Verified current implementations.** The current implementation includes the Phase-0 structural probe (format marker scanning, candidate page-size analysis, Shannon entropy mapping, hex dump, heuristic classification, minimal C ABI) and release scaffolding.
 
@@ -214,7 +214,7 @@ Every phase/stage/execution record must define:
 
 - No stage starts without its required prior approval and entry evidence.
 - No stage completes on narrative alone; artifacts and verification must exist and be readable.
-- Substantive technical stages require independent review appropriate to their risk. A proposed multi-perspective review framework may include research groups, auditors, and strategists, with documented evidence and findings. A blocking finding suspends progression until appropriately resolved and verified. This framework is a RapidTally-Ace governance proposal and is not represented as verified inheritance from the unavailable KetraCopy charter.
+- Substantive technical stages require independent review appropriate to their risk. A proposed multi-perspective review framework may include Red Team, Auditor and Strategist roles, with documented evidence and findings. A blocking finding suspends progression until appropriately resolved and verified. This framework is a RapidTally-Ace governance proposal and is not represented as verified inheritance from the unavailable KetraCopy charter.
 - G0 is decided through its legal process, never by an AI panel.
 - Environmental limits are recorded as NOT TESTED or BLOCKED, not silently converted to PASS.
 - Administrative roadmap edits do not change legal or technical authorization.
@@ -407,17 +407,7 @@ Restore working content into an empty, non-nested location, verify the preservat
 
 ### 10.2 Precedence and conflict resolution
 
-For execution purposes, the precedence order is defined in Appendix A:
-
-1. Applicable law and binding contractual and licensing obligations; no generic decision substitutes for required counsel.
-2. Explicit project-owner decisions within those obligations.
-3. Ratified charter provisions.
-4. Mandatory clean-room, security, and compliance policies (`docs/CLEANROOM.md`, `SECURITY.md`, and related policies).
-5. Approved architecture and technical decision records.
-6. Approved project-wide roadmap and decision gates (`docs/ROADMAP.md` and any project-wide roadmap).
-7. Development-line-specific roadmaps (per-line planning documents).
-8. Authorized execution plans and task instructions (per-execution directives).
-9. Implementation and verification evidence, which can disprove claims but does not itself authorize work.
+For execution purposes, the single canonical governance hierarchy is defined in Appendix A. All conflict-resolution questions are resolved by reference to that appendix.
 
 A more specific binding restriction controls over a general convenience provision. Unresolved conflicts go to the conflict register and owner/counsel as appropriate. Existing evidence-log entries are never edited; other historical errors receive dated corrections and supersession trails.
 
@@ -473,6 +463,8 @@ Proposed amendments identify affected provisions, rationale, legal/governance im
 | Draft 1.0 — Execution 8 | 2026-12-09 | Initial consolidated charter draft; incorporates project-wide jurisdiction decisions; later audit findings remain preserved. |
 | Draft 1.0 — Execution 10 | 2026-12-09 | Development-line, compliance, preservation, verification, and startup-instruction corrections; external commits `c9429f6e2ec7463d271052db681ced39f70303ec` and `a7ab4424e19f40796f93d62a3e9e00a466364fc6`. |
 | Draft 1.0 — restored consolidated draft | 2026-12-09 | Restores eighteen-section substantive coverage from `docs/governance/RAPIDTALLY_ACE_PROJECT_CHARTER_DRAFT_1_0.md`, integrates governance provisions from the earlier nine-section draft, corrects licensing declaration (F-018), governance hierarchy (F-019), and cryptographic identification (F-020). KetraCopy Draft 1.0 inheritance remains BLOCKED because the source was not recovered. |
+| Draft 1.0 — Execution 12E corrections | 2026-12-09 | Executes owner-authorized final charter corrections F-021 through F-026: §5.1 technical direction wording, §6.3 Red Team/Auditor/Strategist terminology restored, §10.2 hierarchy replaced by Appendix A reference, §14.2 version history, §14.3 reference baseline and ratification declarative provisions, §18 outstanding decisions. Commits: 49ea6dbac7b8d6c2d6ae75dc6c6a6aa1113a32dc, 4362bb01169ccfe313cf242545e9145345abe4c8. |
+| Version 1.0 — Ratified | 2026-12-10 | Formal Charter 1.0 ratification recorded per owner authorization of Execution 12F (2026-12-10). DR-001 CONFIRMED; DR-008 CONFIRMED. Charter applies project-wide to both development histories; neither line designated authoritative. All existing legal, clean-room, licensing and publication restrictions remain in force. G0 remains BLOCKED. |
 
 ### 14.3 Reference baseline and ratification
 
@@ -480,13 +472,9 @@ The RapidTally-Ace charter is a standalone reconstructed project charter informe
 
 The original KetraCopy Project Charter — Draft 1.0 was not recovered. No provision is represented as verified inheritance from that unavailable document.
 
-The project owner may explicitly adopt the standalone RapidTally-Ace charter as an alternative governance baseline without recovering the original KetraCopy document.
+The project owner has explicitly adopted the standalone RapidTally-Ace charter as an alternative governance baseline without recovering the original KetraCopy document.
 
-Formal ratification is governed by §17.2.
-
-Until explicit owner approval is recorded, the charter remains Draft 1.0. The unavailable KetraCopy source is a disclosed provenance limitation, not an unconditional ratification blocker.
-
-Confirm that §17.2 requires:
+Formal ratification is governed by §17.2 and requires:
 
 - Explicit approval of the exact complete charter.
 - Recording the actual ratification date.
@@ -494,7 +482,7 @@ Confirm that §17.2 requires:
 - Documented deferral of unresolved non-blocking decisions.
 - Preservation of the reviewed draft's identity and approval evidence.
 
-Do not record ratification.
+The unavailable KetraCopy source is a disclosed provenance limitation, not an unconditional ratification blocker.
 
 ---
 
@@ -581,21 +569,20 @@ Ratification does not:
 
 ## 18. Outstanding Maintainer Decisions
 
-Identify unresolved decisions, including:
+The following decisions remain unresolved, deferred, or blocked as applicable. Ratification does not approve them.
 
-- Authoritative development-line selection (DR-004 — PENDING).
-- Licensing divergence (DR-005 — PENDING).
-- Repository reconciliation strategy (DR-006 — PENDING).
-- G0 legal clearance (DR-007 — BLOCKED).
-- Project-wide roadmap approval (DR-009 — PENDING).
-- Workstream approval (DR-010 — PENDING).
-- Development-stage approval (DR-011 — PENDING; blocked by G0).
-- Operational AI-agent governance adoption (DR-012 — PROPOSED).
-- Independent backup replication (F-016 — pending owner action).
-- Remote publication authorization (pending owner action).
-- Full charter ratification (DR-008 — PENDING).
+- DR-004: Authoritative development-line selection — PENDING.
+- DR-005: Licensing divergence — PENDING.
+- DR-006: Reconciliation strategy — PENDING.
+- DR-007: G0 legal clearance — BLOCKED.
+- DR-009: Project-wide roadmap approval — PENDING.
+- DR-010: Workstream approval — PENDING.
+- DR-011: Development-stage approval — PENDING (blocked by G0).
+- DR-012: Operational AI-agent governance adoption — PROPOSED.
+- F-016: Independent backup replication — pending owner action.
+- Remote publication authorization — pending owner action.
 
-Clarify which decisions may remain unresolved after ratification.
+DR-008 (Full Charter 1.0 ratification) is CONFIRMED and no longer appears as pending.
 
 Ratification does not automatically authorize technical implementation, code transfer, license reconciliation, repository consolidation, publication, or release.
 
